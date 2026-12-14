@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>SOL RUSH 3D — تحدي SOL اليومي | للجوال والتابلت</title>
+<title>SOL RUSH 3D — تحدي الدولار التجريبي اليومي | للجوال والتابلت</title>
 <meta name="theme-color" content="#06070b">
-<meta name="description" content="لعبة SOL RUSH 3D اليومية: 60 ثانية لجمع عملات SOL، كومبو، مغناطيس، وتجنب الشموع الحمراء. نقاط لعب تجريبية فقط.">
+<meta name="description" content="لعبة SOL RUSH 3D اليومية: 60 ثانية، كومبو، مغناطيس، وتجنب الشموع الحمراء. أرباح وعملات تجريبية بالدولار فقط، لا سحب حقيقي.">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -208,6 +208,98 @@ body.playing .panel{display:none}
   .resultGrid div{padding:6px}
   .resultMsg{margin-top:6px;font-size:.66rem;min-height:0}
   .stars{font-size:1.5rem;margin-top:2px}
+  .walletRow{margin-top:5px}
+  .walletBtn,.withdrawBtn,.ownerBtn{padding:8px 6px;font-size:.66rem}
+  .hint{display:none}
+  .statusLine{margin-top:4px}
+}
+
+/* ===== live, wallet, owner — النبض الحي ===== */
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 #22c55e99}65%{box-shadow:0 0 0 9px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+@keyframes breatheGold{0%,100%{box-shadow:0 6px 20px #d4af3722,inset 0 1px 0 #ffffff1a}50%{box-shadow:0 10px 34px #d4af3755,inset 0 1px 0 #ffffff33}}
+@keyframes bumpValue{0%{transform:scale(1)}45%{transform:scale(1.22);color:#fff}100%{transform:scale(1)}}
+@keyframes borderPulse{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes shineSweep{0%{transform:translateX(-140%) skewX(-18deg)}60%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes coinBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.balance b,#bal2{display:inline-block;transition:color .2s}
+.balance b.bump,#bal2.bump,#bal.bump{animation:bumpValue .46s cubic-bezier(.2,.9,.3,1.4)}
+.panel{position:relative;overflow:hidden}
+.panel::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#f6e27a88,transparent);animation:borderPulse 3s ease-in-out infinite}
+.pill{animation:breatheGold 4.2s ease-in-out infinite}
+.pill:nth-child(2){animation-delay:.6s}.pill:nth-child(3){animation-delay:1.2s}.pill:nth-child(4){animation-delay:1.8s}
+.primary{position:relative;overflow:hidden;isolation:isolate}
+.primary::after{content:'';position:absolute;top:-40%;bottom:-40%;left:0;width:38%;background:linear-gradient(90deg,transparent,#ffffffbb,transparent);transform:translateX(-140%) skewX(-18deg);animation:shineSweep 3.8s ease-in-out infinite;pointer-events:none;z-index:-1}
+.walletRow{display:flex;gap:7px;margin-top:9px}
+.walletBtn,.withdrawBtn,.ownerBtn{
+  flex:1;min-width:0;border-radius:11px;padding:9px 7px;font-size:.72rem;font-weight:900;white-space:nowrap;
+  background:#ffffff09;border:1px solid #ffffff1a;color:#e9eefb;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.walletBtn.connected{border-color:#22c55e66;background:#22c55e12;color:#d9fbe8}
+.withdrawBtn{border-color:#d4af3755;background:#d4af3712;color:#ffeaa0}
+.withdrawBtn:disabled{opacity:.42;filter:grayscale(.4)}
+.ownerBtn{border-color:#67e8f933;background:#67e8f90d;color:#c8f7ff;flex:.72}
+.walletBtn:active,.withdrawBtn:active,.ownerBtn:active,.secondary:active,.primary:active{transform:scale(.98)}
+.statusLine{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:7px;font-size:.62rem;font-weight:800;color:#9aa4bd;line-height:1.5}
+.statusLine .pulseDot,.livebar .pulseDot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:0 0 auto;animation:pulseDot 1.8s infinite}
+.statusLine.warn .pulseDot{background:#f59e0b}.statusLine.off .pulseDot{background:#ef4444}
+.statusLine.ok{color:#b9f6d0}.statusLine.warn{color:#ffe3a3}.statusLine.off{color:#ffb4b4}
+.livebar{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:6px 9px;border-radius:99px;background:#22c55e0d;border:1px solid #22c55e33;font-size:.64rem;font-weight:900;color:#b9f6d0;line-height:1.5}
+.livebar.warn{background:#f59e0b0d;border-color:#f59e0b3d;color:#ffe3a3;animation:softFloat 3.4s ease-in-out infinite}
+.livebar.off{background:#ef44440d;border-color:#ef44443d;color:#ffb4b4;animation:none}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;text-align:right}
+.sheetHead h2{font-size:1.08rem;color:#fff;line-height:1.4}
+.closeX{width:34px;height:34px;border-radius:50%;background:#ffffff0b;border:1px solid #ffffff1c;color:#cfd8ec;font-size:.95rem;flex:0 0 auto}
+.statusBox{border-radius:13px;padding:10px 11px;font-size:.7rem;line-height:1.75;background:#ffffff08;border:1px solid #ffffff14;color:#c7d1e8;text-align:right;margin-bottom:10px}
+.statusBox.ok{border-color:#22c55e55;background:#22c55e10;color:#c9fbe0}
+.statusBox.warn{border-color:#f59e0b55;background:#f59e0b10;color:#ffe6b3}
+.statusBox.off{border-color:#ef444455;background:#ef444410;color:#ffc6c6}
+.statusBox b{color:#fff}
+.walletChoices{display:grid;gap:7px;margin:9px 0}
+.walletChoice{display:flex;align-items:center;gap:9px;width:100%;text-align:right;background:#ffffff09;border:1px solid #ffffff1c;border-radius:12px;padding:11px 12px;color:#eef3ff;font-size:.82rem;font-weight:900}
+.walletChoice .ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#ffffff12;font-size:1rem;flex:0 0 auto}
+.walletChoice small{margin-inline-start:auto;color:#9aa4bd;font-size:.62rem;font-weight:800}
+.walletChoice:disabled{opacity:.5}
+.walletChoice:not(:disabled):hover{border-color:#f6e27a66;background:#f6e27a0d}
+.addrBox{border-radius:12px;padding:9px 11px;background:#050a14;border:1px solid #ffffff16;text-align:right;margin-bottom:8px;overflow:hidden}
+.addrBox small{display:block;color:#9aa4bd;font-size:.6rem;font-weight:800}
+.addrBox b{display:block;direction:ltr;text-align:left;font-size:.74rem;color:#dce8ff;word-break:break-all;font-variant-numeric:tabular-nums}
+.walletBal{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:12px;background:#d4af370d;border:1px solid #d4af3738;margin-bottom:8px;text-align:right}
+.walletBal small{color:#9aa4bd;font-size:.62rem;font-weight:800}
+.walletBal b{color:#ffeaa0;font-size:1rem;font-variant-numeric:tabular-nums;direction:ltr}
+.field{display:block;text-align:right;margin-top:9px}
+.field span{display:block;font-size:.64rem;font-weight:900;color:#b9c4dc;margin-bottom:5px}
+.field input,.field select{width:100%;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:11px;padding:11px 12px;color:#fff;font:inherit;font-size:16px;font-weight:800;outline:none;direction:ltr;text-align:left}
+.field input:focus,.field select:focus{border-color:#f6e27a88;box-shadow:0 0 0 3px #f6e27a14}
+.field input::placeholder{color:#6b7488;font-weight:700}
+.quickAmounts{display:flex;gap:6px;margin-top:7px}
+.quickAmounts button{flex:1;background:#ffffff08;border:1px solid #ffffff18;color:#dce6f8;border-radius:9px;padding:7px 5px;font-size:.68rem;font-weight:900}
+.quickAmounts button:hover{border-color:#f6e27a66;color:#fff3c4}
+.ownerGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}
+.ownerGrid .field{margin-top:7px}
+.ownerGrid .full{grid-column:1/-1}
+.ownerStats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;text-align:right}
+.ownerStats div{background:#ffffff07;border:1px solid #ffffff12;border-radius:10px;padding:8px;min-width:0}
+.ownerStats small{display:block;color:#9aa4bd;font-size:.58rem;font-weight:800}
+.ownerStats b{display:block;color:#fff;font-size:.74rem;word-break:break-all;line-height:1.5}
+.ownerStats b.gold{color:#ffeaa0}
+.historyList{margin-top:7px;display:grid;gap:5px;max-height:180px;overflow:auto;scrollbar-width:thin}
+.historyRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff07;border:1px solid #ffffff10;border-radius:10px;padding:8px 9px;font-size:.64rem;text-align:right}
+.historyRow b{color:#ffeaa0;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+.historyRow small{display:block;color:#8e98b0;font-size:.56rem;margin-top:2px}
+.historyRow a{color:#8bd8ff;text-decoration:none;font-weight:900;white-space:nowrap}
+.historyEmpty{text-align:center;color:#7f889c;font-size:.64rem;padding:10px;border:1px dashed #ffffff18;border-radius:10px}
+.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:.54rem;font-weight:900;background:#ffffff12;color:#cbd5e8}
+.badge.ok{background:#22c55e1f;color:#b9f6d0}.badge.warn{background:#f59e0b1f;color:#ffe3a3}.badge.off{background:#ef44441f;color:#ffb4b4}
+.ownerNote{font-size:.58rem;color:#8b95ab;line-height:1.7;margin-top:8px;text-align:right;border-inline-start:2px solid #d4af3755;padding-inline-start:8px}
+.spin{display:inline-block;animation:spinSlow .8s linear infinite}
+@media(max-width:370px){
+  .ownerGrid{grid-template-columns:1fr}
+  .ownerStats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
@@ -216,7 +308,7 @@ body.playing .panel{display:none}
 <div id="app">
   <div id="game">
     <div class="hud">
-      <div class="pill">💰 <b id="bal">0.00</b><small>SOL</small></div>
+      <div class="pill">💰 <b id="bal">0.00</b><small>$ DEMO</small></div>
       <div class="pill">🔥 <b id="streak">0</b><small>يوم</small></div>
       <div class="pill">🏆 <b id="best">0</b><small>نقطة</small></div>
       <button id="muteBtn" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
@@ -247,21 +339,27 @@ body.playing .panel{display:none}
     <div class="row">
       <div class="balance">
         <small id="rewardHint">🎁 مكافأة اليوم جاهزة</small>
-        <b id="bal2">0.00 SOL</b>
+        <b id="bal2">0.00 $ DEMO</b>
       </div>
       <a class="back" href="index.html">📐 التطبيق</a>
-      <button id="dailyBtn">🎁 استلم 0.50</button>
+      <button id="dailyBtn">🎁 استلم $0.50</button>
+    </div>
+    <div class="walletRow">
+      <button id="walletBtn" class="walletBtn">🔗 محفظة — غير متصلة</button>
+      <button id="withdrawBtn" class="withdrawBtn" disabled>↗ سحب غير متاح</button>
+      <button id="ownerBtn" class="ownerBtn">⚙ مالك</button>
     </div>
     <button id="playBtn">▶ ابدأ تحدي اليوم — 60 ثانية</button>
-    <div class="hint">🕹️ اسحب لتدوير الكاميرا • العصا للحركة • ⚡ مغناطيس • ⤒ قفز فوق الشموع<br>كل عملة تزيد رصيدك × الكومبو — الحد اليومي للعب 0.50 SOL</div>
-    <div class="disclaimer">⚠️ نقاط لعب تجريبية فقط وليست عملة SOL حقيقية. لا يوجد سحب حقيقي بدون محفظة وتمويل. لا ترسل أموالاً لأي شخص يعدك بـ SOL مجاني.</div>
+    <div class="hint">🕹️ اسحب لتدوير الكاميرا • العصا للحركة • ⚡ مغناطيس • ⤒ قفز فوق الشموع<br>كل عملة تزيد رصيدك × الكومبو — الحد اليومي التجريبي $0.50</div>
+    <div class="livebar warn"><span class="pulseDot"></span><span>السحب الحقيقي متوقف — يحتاج مصادقة ودقة خادم وتمويلاً مع Binance</span></div>
+    <div class="disclaimer">⚠️ الرصيد الحالي تجريبي بالدولار فقط ولا يمكن سحبه. لا ترسل أموالاً لأي شخص يعدك بأرباح مجانية.</div>
   </div>
 
   <div id="overlay" class="show">
     <div class="sheet" id="startSheet">
-      <div class="logo">SOL<span>RUSH</span> 3D</div>
-      <div class="tagline">تحدي يومي — 60 ثانية لجمع أكبر عدد من عملات SOL<br>للجوال والتابلت • جولة سريعة بلا أي مخاطرة حقيقية</div>
-      <div class="prize" id="prizeLine">🎁 مكافأة اليوم: 0.50 SOL تجريبي</div>
+      <div class="logo">SOL<span>RUSH</span> 3D <small>DEMO USD</small></div>
+      <div class="tagline">تحدي يومي — 60 ثانية لجمع أكبر رصيد تجريبي بالدولار<br>للجوال والتابلت • جولة سريعة بلا أي مخاطرة حقيقية</div>
+      <div class="prize" id="prizeLine">🎁 مكافأة اليوم تجريبية: $0.50</div>
       <div class="how">
         <div><b>🕹️</b><span>اسحب لتدوير الكاميرا، وحرّك العصا للمشي</span></div>
         <div><b>🪙</b><span>اجمع العملات بسرعة — الكومبو يضاعف الربح</span></div>
@@ -270,7 +368,48 @@ body.playing .panel{display:none}
       </div>
       <button id="startBtn" class="primary">▶ ابدأ التحدي</button>
       <button id="claimBtn" class="secondary">🎁 استلم مكافأة اليوم</button>
-      <div class="fine">نقاط لعب تجريبية فقط — ليست عملة SOL حقيقية ولا يوجد سحب. لا ترسل أموالاً لأي شخص.</div>
+      <div class="fine">أرصدة اللعبة تجريبية بالدولار فقط — ليست أرباحاً حقيقية ولا يوجد سحب. لا ترسل أموالاً لأي شخص.</div>
+    </div>
+
+    <div class="sheet" id="walletSheet" hidden>
+      <div class="sheetHead"><h2>🔗 المحفظة والوجهة</h2><button class="closeX walletClose" aria-label="إغلاق">✕</button></div>
+      <div class="statusBox off"><b>السحب الحقيقي معطّل</b><br>الاتصال معروض كواجهة تجريبية فقط. لن تُطلب مفاتيح خاصة أو عبارات استرداد.</div>
+      <div class="walletBal"><small>رصيد اللعبة التجريبي</small><b id="walletDemoBal">$0.00 DEMO</b></div>
+      <div class="walletChoices">
+        <button class="walletChoice" id="providerWallet"><span class="ico">◈</span><span>محفظة توفيرية</span><small>غير متاح حالياً</small></button>
+        <button class="walletChoice" id="binancePay"><span class="ico">◆</span><span>Binance</span><small>يتطلب API خادمي</small></button>
+      </div>
+      <label class="field"><span>معرّف/عنوان Binance التجريبي</span><input id="binanceDest" placeholder="أدخل الوجهة فقط بعد تفعيل النظام" autocomplete="off"></label>
+      <button class="secondary" id="walletCloseBtn">تم</button>
+    </div>
+
+    <div class="sheet" id="withdrawSheet" hidden>
+      <div class="sheetHead"><h2>↗ طلب سحب حقيقي</h2><button class="closeX withdrawClose" aria-label="إغلاق">✕</button></div>
+      <div class="statusBox off"><b>غير متاح حالياً</b><br>لا توجد محفظة خزينة ممولة ولا دفتر أرباح خادمي ولا مصادقة. الرصيد المحلي لا يمثل أموالاً قابلة للسحب.</div>
+      <label class="field"><span>المبلغ بالدولار</span><input id="withdrawAmount" type="number" min="0.50" max="100" step="0.01" value="0.50" disabled></label>
+      <div class="quickAmounts"><button type="button" disabled>$0.50</button><button type="button" disabled>$10</button><button type="button" disabled>$100</button></div>
+      <label class="field"><span>وجهة Binance</span><input id="withdrawDest" placeholder="غير متاح" autocomplete="off" disabled></label>
+      <button class="primary" id="withdrawSubmit" disabled>السحب غير متاح</button>
+      <div class="historyList" id="payoutHistory"><div class="historyEmpty">لا يوجد سجل سحب حقيقي</div></div>
+    </div>
+
+    <div class="sheet" id="ownerSheet" hidden>
+      <div class="sheetHead"><h2>⚙ إعدادات المالك التجريبية</h2><button class="closeX ownerClose" aria-label="إغلاق">✕</button></div>
+      <div class="statusBox warn"><b>تعديل عميل فقط</b><br>هذه القيم غير موثوقة وغير متصلة بالخادم ولا تؤثر في السحب أو دفاتر الأرباح الحقيقية.</div>
+      <div class="ownerGrid">
+        <label class="field"><span>مكافأة التجربة ($0.50–$100)</span><input id="ownerReward" type="number" min="0.50" max="100" step="0.50" value="0.50"></label>
+        <label class="field"><span>مدة الجولة (ثواني)</span><input id="ownerDuration" type="number" min="30" max="300" step="5" value="60"></label>
+        <label class="field"><span>الحد اليومي التجريبي ($)</span><input id="ownerDailyCap" type="number" min="0.50" max="100" step="0.50" value="0.50"></label>
+        <label class="field"><span>الصعوبة</span><select id="ownerDifficulty"><option value="easy">سهلة</option><option value="normal" selected>عادية</option><option value="hard">صعبة</option></select></label>
+        <button class="secondary full" id="ownerSave" type="button">حفظ الإعدادات في هذا المتصفح</button>
+      </div>
+      <div class="ownerStats">
+        <div><small>حالة المكافآت</small><b class="gold">تجريبية فقط</b></div>
+        <div><small>حالة السحب</small><b>معطّل</b></div>
+        <div><small>مصدر الواجهة</small><b>متصفح العميل</b></div>
+        <div><small>المفاتيح السرية</small><b>غير مخزنة هنا</b></div>
+      </div>
+      <div class="ownerNote">لا ينشئ مالك الواجهة مصادقة أو صلاحيات خادم. يجب بناء دفتر ledger، وملفات بيئية سرية، وفحص تمويلي قبل تمكين أي دفع.</div>
     </div>
 
     <div class="sheet" id="resultSheet" hidden>
@@ -294,7 +433,7 @@ body.playing .panel{display:none}
 import * as THREE from 'three';
 
 /* =========================================================
-   SOL RUSH 3D — complete daily game
+   SOL RUSH 3D — complete demo-US-dollar daily game
    ========================================================= */
 const $ = (id) => document.getElementById(id);
 const gameDiv = $('game');
@@ -749,7 +888,8 @@ function claimedToday() { return S.last === dayKey(); }
 
 function updateHud() {
   $('bal').textContent = S.bal.toFixed(2);
-  $('bal2').textContent = S.bal.toFixed(2) + ' SOL';
+  $('bal2').textContent = S.bal.toFixed(2) + ' $ DEMO';
+  if ($('walletDemoBal')) $('walletDemoBal').textContent = '$' + S.bal.toFixed(2) + ' DEMO';
   $('streak').textContent = S.streak;
   $('best').textContent = S.best;
   $('timer').textContent = Math.max(0, Math.ceil(round.timeLeft));
@@ -780,28 +920,29 @@ function render() {
   const claimed = claimedToday();
   const reward = nextReward();
   $('bal').textContent = S.bal.toFixed(2);
-  $('bal2').textContent = S.bal.toFixed(2) + ' SOL';
+  $('bal2').textContent = S.bal.toFixed(2) + ' $ DEMO';
+  if ($('walletDemoBal')) $('walletDemoBal').textContent = '$' + S.bal.toFixed(2) + ' DEMO';
   $('streak').textContent = S.streak;
   $('best').textContent = S.best;
   const dailyBtn = $('dailyBtn');
   dailyBtn.disabled = claimed;
-  dailyBtn.textContent = claimed ? '✅ تم استلام اليوم' : '🎁 استلم ' + reward.toFixed(2);
+  dailyBtn.textContent = claimed ? '✅ تم استلام اليوم' : '🎁 استلم $' + reward.toFixed(2);
   $('rewardHint').textContent = claimed ? '✅ مكافأة اليوم مستلمة — عد غداً' : '🎁 مكافأة اليوم جاهزة';
   const prize = $('prizeLine');
   if (claimed) {
-    prize.innerHTML = '✅ مكافأة اليوم مستلمة — سلسلتك <b>' + S.streak + '</b> يوم<br><span style="color:#9aa4bd;font-weight:700">عد غداً لمكافأة جديدة' + (S.streak >= 2 ? ' بقيمة 1.00 SOL' : '') + '</span>';
+    prize.innerHTML = '✅ مكافأة اليوم مستلمة — سلسلتك <b>' + S.streak + '</b> يوم<br><span style="color:#9aa4bd;font-weight:700">عد غداً لمكافأة تجريبية جديدة' + (S.streak >= 2 ? ' بقيمة $1.00' : '') + '</span>';
   } else {
-    prize.innerHTML = '🎁 مكافأة اليوم: <b>' + reward.toFixed(2) + ' SOL تجريبي</b>' + (S.streak >= 2 ? ' — حافظت على السلسلة ' + S.streak + ' أيام!' : ' — العب يومياً لرفعها إلى 1.00');
+    prize.innerHTML = '🎁 مكافأة اليوم التجريبية: <b>$' + reward.toFixed(2) + ' DEMO</b>' + (S.streak >= 2 ? ' — حافظت على السلسلة ' + S.streak + ' أيام!' : ' — العب يومياً لرفعها إلى $1.00');
   }
   const claimBtn = $('claimBtn');
   claimBtn.disabled = claimed;
-  claimBtn.textContent = claimed ? '✅ تم استلام مكافأة اليوم' : '🎁 استلم مكافأة اليوم +' + reward.toFixed(2);
+  claimBtn.textContent = claimed ? '✅ تم استلام مكافأة اليوم' : '🎁 استلم مكافأة اليوم +$' + reward.toFixed(2);
   claimBtn.hidden = claimed;
   $('muteBtn').textContent = S.muted ? '🔇' : '🔊';
   const resClaim = $('resClaimBtn');
   resClaim.disabled = claimed;
   resClaim.hidden = claimed;
-  resClaim.textContent = '🎁 استلم مكافأة اليوم +' + reward.toFixed(2);
+  resClaim.textContent = '🎁 استلم مكافأة اليوم +$' + reward.toFixed(2);
   updateHud();
 }
 
@@ -821,8 +962,8 @@ function claimDaily(silent) {
   save();
   sfx('claim');
   vibrate(40);
-  toast('🎉 مكافأة يوم ' + S.streak + ': +' + reward.toFixed(2) + ' SOL تجريبي');
-  floatText('+' + reward.toFixed(2) + ' SOL', new THREE.Vector3(player.position.x, 1.6, player.position.z), 'good');
+  toast('🎉 مكافأة يوم تجريبية ' + S.streak + ': +$' + reward.toFixed(2) + ' DEMO');
+  floatText('+$' + reward.toFixed(2) + ' DEMO', new THREE.Vector3(player.position.x, 1.6, player.position.z), 'good');
   burst(new THREE.Vector3(player.position.x, 1.2, player.position.z), 0xf6e27a, 18);
   render();
   return true;
@@ -908,7 +1049,7 @@ function endRound() {
   $('resEarn').textContent = round.earned.toFixed(2);
   $('resBest').textContent = S.best;
   let title = 'انتهى التحدي!';
-  if (stars === 3) title = '🏆 أسطورة SOL!';
+  if (stars === 3) title = '🏆 أسطورة الدولار التجريبي!';
   else if (stars === 2) title = '⚡ أداء ممتاز!';
   else if (stars === 1) title = '👍 بداية جيدة';
   $('resultTitle').textContent = title;
@@ -917,7 +1058,7 @@ function endRound() {
   else if (stars === 2) msg = 'اقتربت من الثلاث نجوم — جرّب الكومبو والمغناطيس أكثر.';
   else if (stars === 1) msg = 'استخدم المغناطيس عند ازدحام العملات، واقفز فوق الشموع الحمراء.';
   else msg = 'لا بأس — راقب الشموع الحمراء واجمع العملات القريبة أولاً.';
-  if (S.gameToday >= DAILY_CAP - 0.0001) msg += ' وصلت حد أرباح اللعب اليومي 0.50 SOL — عد غداً.';
+  if (S.gameToday >= DAILY_CAP - 0.0001) msg += ' وصلت الحد اليومي التجريبي $0.50 — عد غداً.';
   $('resultMsg').textContent = msg;
   render();
   showResult();
@@ -1392,6 +1533,69 @@ $('resClaimBtn').onclick = () => { claimDaily(false); };
 $('jumpBtn').onclick = doJump;
 $('magnetBtn').onclick = doMagnet;
 $('muteBtn').onclick = toggleMute;
+
+/* ===== demo wallet / payout sheets ===== */
+let sheetReturnId = null;
+
+function openSheet(id) {
+  const visibleSheet = document.querySelector('#overlay .sheet:not([hidden])');
+  sheetReturnId = visibleSheet ? visibleSheet.id : null;
+  if (sheetReturnId === id) sheetReturnId = null;
+  document.querySelectorAll('#overlay .sheet').forEach(sheet => { sheet.hidden = sheet.id !== id; });
+  $('overlay').classList.add('show');
+}
+function closeSheetToMenu() {
+  const returnId = sheetReturnId;
+  sheetReturnId = null;
+  if (returnId && ['startSheet', 'resultSheet'].includes(returnId)) {
+    document.querySelectorAll('#overlay .sheet').forEach(sheet => { sheet.hidden = sheet.id !== returnId; });
+    $('overlay').classList.add('show');
+    return;
+  }
+  showMenu();
+}
+
+$('walletBtn').onclick = () => openSheet('walletSheet');
+$('withdrawBtn').onclick = () => openSheet('withdrawSheet');
+$('ownerBtn').onclick = () => openSheet('ownerSheet');
+document.querySelectorAll('.walletClose,.ownerClose,.withdrawClose').forEach(btn => btn.onclick = closeSheetToMenu);
+$('walletCloseBtn').onclick = closeSheetToMenu;
+
+for (const id of ['providerWallet', 'binancePay']) {
+  $(id).onclick = () => toast('ربط المحفظة الحقيقي غير متاح — يحتاج مصادقة وخادماً ممولاً', 2400);
+}
+
+$('ownerSave').onclick = () => {
+  const inputs = [$('ownerReward'), $('ownerDuration'), $('ownerDailyCap')];
+  const invalid = inputs.find(input => !input.checkValidity());
+  if (invalid) {
+    invalid.focus();
+    toast('راجع القيم — يجب أن تكون ضمن الحدود المحددة', 2600);
+    return;
+  }
+
+  const reward = clamp(Number($('ownerReward').value), 0.5, 100);
+  const duration = clamp(Number($('ownerDuration').value), 30, 300);
+  const dailyCap = clamp(Number($('ownerDailyCap').value), 0.5, 100);
+  const difficulty = $('ownerDifficulty').value;
+  try {
+    localStorage.setItem('sol3d_owner_demo_v1', JSON.stringify({ reward, duration, dailyCap, difficulty }));
+  } catch (err) {
+    toast('تعذر حفظ إعدادات التجربة في هذا المتصفح', 2600);
+    return;
+  }
+  toast('تم حفظ إعدادات التجربة في المتصفح فقط — لا تؤثر بالسحب', 2600);
+};
+
+try {
+  const owner = JSON.parse(localStorage.getItem('sol3d_owner_demo_v1') || 'null');
+  if (owner) {
+    $('ownerReward').value = clamp(Number(owner.reward) || 0.5, 0.5, 100);
+    $('ownerDuration').value = clamp(Number(owner.duration) || 60, 30, 300);
+    $('ownerDailyCap').value = clamp(Number(owner.dailyCap) || 0.5, 0.5, 100);
+    if (['easy', 'normal', 'hard'].includes(owner.difficulty)) $('ownerDifficulty').value = owner.difficulty;
+  }
+} catch (err) {}
 
 /* prevent page scroll / pinch on the game surface */
 ['gesturestart', 'gesturechange'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
