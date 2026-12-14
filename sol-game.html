@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>SOL RUSH 3D — تحدي SOL اليومي | للجوال والتابلت</title>
+<title>SOL RUSH 3D — تحدي الدولار التجريبي اليومي | للجوال والتابلت</title>
 <meta name="theme-color" content="#06070b">
-<meta name="description" content="لعبة SOL RUSH 3D اليومية: 60 ثانية لجمع عملات SOL، كومبو، مغناطيس، وتجنب الشموع الحمراء. نقاط لعب تجريبية فقط.">
+<meta name="description" content="لعبة SOL RUSH 3D اليومية: 60 ثانية، كومبو، مغناطيس، وتجنب الشموع الحمراء. أرباح وعملات تجريبية بالدولار فقط، لا سحب حقيقي.">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -308,7 +308,7 @@ body.playing .panel{display:none}
 <div id="app">
   <div id="game">
     <div class="hud">
-      <div class="pill">💰 <b id="bal">0.00</b><small>SOL</small></div>
+      <div class="pill">💰 <b id="bal">0.00</b><small>$ DEMO</small></div>
       <div class="pill">🔥 <b id="streak">0</b><small>يوم</small></div>
       <div class="pill">🏆 <b id="best">0</b><small>نقطة</small></div>
       <button id="muteBtn" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
@@ -339,21 +339,27 @@ body.playing .panel{display:none}
     <div class="row">
       <div class="balance">
         <small id="rewardHint">🎁 مكافأة اليوم جاهزة</small>
-        <b id="bal2">0.00 SOL</b>
+        <b id="bal2">0.00 $ DEMO</b>
       </div>
       <a class="back" href="index.html">📐 التطبيق</a>
-      <button id="dailyBtn">🎁 استلم 0.50</button>
+      <button id="dailyBtn">🎁 استلم $0.50</button>
+    </div>
+    <div class="walletRow">
+      <button id="walletBtn" class="walletBtn">🔗 محفظة — غير متصلة</button>
+      <button id="withdrawBtn" class="withdrawBtn" disabled>↗ سحب غير متاح</button>
+      <button id="ownerBtn" class="ownerBtn">⚙ مالك</button>
     </div>
     <button id="playBtn">▶ ابدأ تحدي اليوم — 60 ثانية</button>
-    <div class="hint">🕹️ اسحب لتدوير الكاميرا • العصا للحركة • ⚡ مغناطيس • ⤒ قفز فوق الشموع<br>كل عملة تزيد رصيدك × الكومبو — الحد اليومي للعب 0.50 SOL</div>
-    <div class="disclaimer">⚠️ نقاط لعب تجريبية فقط وليست عملة SOL حقيقية. لا يوجد سحب حقيقي بدون محفظة وتمويل. لا ترسل أموالاً لأي شخص يعدك بـ SOL مجاني.</div>
+    <div class="hint">🕹️ اسحب لتدوير الكاميرا • العصا للحركة • ⚡ مغناطيس • ⤒ قفز فوق الشموع<br>كل عملة تزيد رصيدك × الكومبو — الحد اليومي التجريبي $0.50</div>
+    <div class="livebar warn"><span class="pulseDot"></span><span>السحب الحقيقي متوقف — يحتاج مصادقة ودقة خادم وتمويلاً مع Binance</span></div>
+    <div class="disclaimer">⚠️ الرصيد الحالي تجريبي بالدولار فقط ولا يمكن سحبه. لا ترسل أموالاً لأي شخص يعدك بأرباح مجانية.</div>
   </div>
 
   <div id="overlay" class="show">
     <div class="sheet" id="startSheet">
-      <div class="logo">SOL<span>RUSH</span> 3D</div>
-      <div class="tagline">تحدي يومي — 60 ثانية لجمع أكبر عدد من عملات SOL<br>للجوال والتابلت • جولة سريعة بلا أي مخاطرة حقيقية</div>
-      <div class="prize" id="prizeLine">🎁 مكافأة اليوم: 0.50 SOL تجريبي</div>
+      <div class="logo">SOL<span>RUSH</span> 3D <small>DEMO USD</small></div>
+      <div class="tagline">تحدي يومي — 60 ثانية لجمع أكبر رصيد تجريبي بالدولار<br>للجوال والتابلت • جولة سريعة بلا أي مخاطرة حقيقية</div>
+      <div class="prize" id="prizeLine">🎁 مكافأة اليوم تجريبية: $0.50</div>
       <div class="how">
         <div><b>🕹️</b><span>اسحب لتدوير الكاميرا، وحرّك العصا للمشي</span></div>
         <div><b>🪙</b><span>اجمع العملات بسرعة — الكومبو يضاعف الربح</span></div>
@@ -362,7 +368,48 @@ body.playing .panel{display:none}
       </div>
       <button id="startBtn" class="primary">▶ ابدأ التحدي</button>
       <button id="claimBtn" class="secondary">🎁 استلم مكافأة اليوم</button>
-      <div class="fine">نقاط لعب تجريبية فقط — ليست عملة SOL حقيقية ولا يوجد سحب. لا ترسل أموالاً لأي شخص.</div>
+      <div class="fine">أرصدة اللعبة تجريبية بالدولار فقط — ليست أرباحاً حقيقية ولا يوجد سحب. لا ترسل أموالاً لأي شخص.</div>
+    </div>
+
+    <div class="sheet" id="walletSheet" hidden>
+      <div class="sheetHead"><h2>🔗 المحفظة والوجهة</h2><button class="closeX walletClose" aria-label="إغلاق">✕</button></div>
+      <div class="statusBox off"><b>السحب الحقيقي معطّل</b><br>الاتصال معروض كواجهة تجريبية فقط. لن تُطلب مفاتيح خاصة أو عبارات استرداد.</div>
+      <div class="walletBal"><small>رصيد اللعبة التجريبي</small><b id="walletDemoBal">$0.00 DEMO</b></div>
+      <div class="walletChoices">
+        <button class="walletChoice" id="providerWallet"><span class="ico">◈</span><span>محفظة توفيرية</span><small>غير متاح حالياً</small></button>
+        <button class="walletChoice" id="binancePay"><span class="ico">◆</span><span>Binance</span><small>يتطلب API خادمي</small></button>
+      </div>
+      <label class="field"><span>معرّف/عنوان Binance التجريبي</span><input id="binanceDest" placeholder="أدخل الوجهة فقط بعد تفعيل النظام" autocomplete="off"></label>
+      <button class="secondary" id="walletCloseBtn">تم</button>
+    </div>
+
+    <div class="sheet" id="withdrawSheet" hidden>
+      <div class="sheetHead"><h2>↗ طلب سحب حقيقي</h2><button class="closeX withdrawClose" aria-label="إغلاق">✕</button></div>
+      <div class="statusBox off"><b>غير متاح حالياً</b><br>لا توجد محفظة خزينة ممولة ولا دفتر أرباح خادمي ولا مصادقة. الرصيد المحلي لا يمثل أموالاً قابلة للسحب.</div>
+      <label class="field"><span>المبلغ بالدولار</span><input id="withdrawAmount" type="number" min="0.50" max="100" step="0.01" value="0.50" disabled></label>
+      <div class="quickAmounts"><button type="button" disabled>$0.50</button><button type="button" disabled>$10</button><button type="button" disabled>$100</button></div>
+      <label class="field"><span>وجهة Binance</span><input id="withdrawDest" placeholder="غير متاح" autocomplete="off" disabled></label>
+      <button class="primary" id="withdrawSubmit" disabled>السحب غير متاح</button>
+      <div class="historyList" id="payoutHistory"><div class="historyEmpty">لا يوجد سجل سحب حقيقي</div></div>
+    </div>
+
+    <div class="sheet" id="ownerSheet" hidden>
+      <div class="sheetHead"><h2>⚙ إعدادات المالك التجريبية</h2><button class="closeX ownerClose" aria-label="إغلاق">✕</button></div>
+      <div class="statusBox warn"><b>تعديل عميل فقط</b><br>هذه القيم غير موثوقة وغير متصلة بالخادم ولا تؤثر في السحب أو دفاتر الأرباح الحقيقية.</div>
+      <div class="ownerGrid">
+        <label class="field"><span>مكافأة التجربة ($0.50–$100)</span><input id="ownerReward" type="number" min="0.50" max="100" step="0.50" value="0.50"></label>
+        <label class="field"><span>مدة الجولة (ثواني)</span><input id="ownerDuration" type="number" min="30" max="300" step="5" value="60"></label>
+        <label class="field"><span>الحد اليومي التجريبي ($)</span><input id="ownerDailyCap" type="number" min="0.50" max="100" step="0.50" value="0.50"></label>
+        <label class="field"><span>الصعوبة</span><select id="ownerDifficulty"><option value="easy">سهلة</option><option value="normal" selected>عادية</option><option value="hard">صعبة</option></select></label>
+        <button class="secondary full" id="ownerSave" type="button">حفظ الإعدادات في هذا المتصفح</button>
+      </div>
+      <div class="ownerStats">
+        <div><small>حالة المكافآت</small><b class="gold">تجريبية فقط</b></div>
+        <div><small>حالة السحب</small><b>معطّل</b></div>
+        <div><small>مصدر الواجهة</small><b>متصفح العميل</b></div>
+        <div><small>المفاتيح السرية</small><b>غير مخزنة هنا</b></div>
+      </div>
+      <div class="ownerNote">لا ينشئ مالك الواجهة مصادقة أو صلاحيات خادم. يجب بناء دفتر ledger، وملفات بيئية سرية، وفحص تمويلي قبل تمكين أي دفع.</div>
     </div>
 
     <div class="sheet" id="resultSheet" hidden>
@@ -386,7 +433,7 @@ body.playing .panel{display:none}
 import * as THREE from 'three';
 
 /* =========================================================
-   SOL RUSH 3D — complete daily game
+   SOL RUSH 3D — complete demo-US-dollar daily game
    ========================================================= */
 const $ = (id) => document.getElementById(id);
 const gameDiv = $('game');
@@ -841,7 +888,8 @@ function claimedToday() { return S.last === dayKey(); }
 
 function updateHud() {
   $('bal').textContent = S.bal.toFixed(2);
-  $('bal2').textContent = S.bal.toFixed(2) + ' SOL';
+  $('bal2').textContent = S.bal.toFixed(2) + ' $ DEMO';
+  if ($('walletDemoBal')) $('walletDemoBal').textContent = '$' + S.bal.toFixed(2) + ' DEMO';
   $('streak').textContent = S.streak;
   $('best').textContent = S.best;
   $('timer').textContent = Math.max(0, Math.ceil(round.timeLeft));
@@ -872,28 +920,29 @@ function render() {
   const claimed = claimedToday();
   const reward = nextReward();
   $('bal').textContent = S.bal.toFixed(2);
-  $('bal2').textContent = S.bal.toFixed(2) + ' SOL';
+  $('bal2').textContent = S.bal.toFixed(2) + ' $ DEMO';
+  if ($('walletDemoBal')) $('walletDemoBal').textContent = '$' + S.bal.toFixed(2) + ' DEMO';
   $('streak').textContent = S.streak;
   $('best').textContent = S.best;
   const dailyBtn = $('dailyBtn');
   dailyBtn.disabled = claimed;
-  dailyBtn.textContent = claimed ? '✅ تم استلام اليوم' : '🎁 استلم ' + reward.toFixed(2);
+  dailyBtn.textContent = claimed ? '✅ تم استلام اليوم' : '🎁 استلم $' + reward.toFixed(2);
   $('rewardHint').textContent = claimed ? '✅ مكافأة اليوم مستلمة — عد غداً' : '🎁 مكافأة اليوم جاهزة';
   const prize = $('prizeLine');
   if (claimed) {
-    prize.innerHTML = '✅ مكافأة اليوم مستلمة — سلسلتك <b>' + S.streak + '</b> يوم<br><span style="color:#9aa4bd;font-weight:700">عد غداً لمكافأة جديدة' + (S.streak >= 2 ? ' بقيمة 1.00 SOL' : '') + '</span>';
+    prize.innerHTML = '✅ مكافأة اليوم مستلمة — سلسلتك <b>' + S.streak + '</b> يوم<br><span style="color:#9aa4bd;font-weight:700">عد غداً لمكافأة تجريبية جديدة' + (S.streak >= 2 ? ' بقيمة $1.00' : '') + '</span>';
   } else {
-    prize.innerHTML = '🎁 مكافأة اليوم: <b>' + reward.toFixed(2) + ' SOL تجريبي</b>' + (S.streak >= 2 ? ' — حافظت على السلسلة ' + S.streak + ' أيام!' : ' — العب يومياً لرفعها إلى 1.00');
+    prize.innerHTML = '🎁 مكافأة اليوم التجريبية: <b>$' + reward.toFixed(2) + ' DEMO</b>' + (S.streak >= 2 ? ' — حافظت على السلسلة ' + S.streak + ' أيام!' : ' — العب يومياً لرفعها إلى $1.00');
   }
   const claimBtn = $('claimBtn');
   claimBtn.disabled = claimed;
-  claimBtn.textContent = claimed ? '✅ تم استلام مكافأة اليوم' : '🎁 استلم مكافأة اليوم +' + reward.toFixed(2);
+  claimBtn.textContent = claimed ? '✅ تم استلام مكافأة اليوم' : '🎁 استلم مكافأة اليوم +$' + reward.toFixed(2);
   claimBtn.hidden = claimed;
   $('muteBtn').textContent = S.muted ? '🔇' : '🔊';
   const resClaim = $('resClaimBtn');
   resClaim.disabled = claimed;
   resClaim.hidden = claimed;
-  resClaim.textContent = '🎁 استلم مكافأة اليوم +' + reward.toFixed(2);
+  resClaim.textContent = '🎁 استلم مكافأة اليوم +$' + reward.toFixed(2);
   updateHud();
 }
 
@@ -913,8 +962,8 @@ function claimDaily(silent) {
   save();
   sfx('claim');
   vibrate(40);
-  toast('🎉 مكافأة يوم ' + S.streak + ': +' + reward.toFixed(2) + ' SOL تجريبي');
-  floatText('+' + reward.toFixed(2) + ' SOL', new THREE.Vector3(player.position.x, 1.6, player.position.z), 'good');
+  toast('🎉 مكافأة يوم تجريبية ' + S.streak + ': +$' + reward.toFixed(2) + ' DEMO');
+  floatText('+$' + reward.toFixed(2) + ' DEMO', new THREE.Vector3(player.position.x, 1.6, player.position.z), 'good');
   burst(new THREE.Vector3(player.position.x, 1.2, player.position.z), 0xf6e27a, 18);
   render();
   return true;
@@ -1000,7 +1049,7 @@ function endRound() {
   $('resEarn').textContent = round.earned.toFixed(2);
   $('resBest').textContent = S.best;
   let title = 'انتهى التحدي!';
-  if (stars === 3) title = '🏆 أسطورة SOL!';
+  if (stars === 3) title = '🏆 أسطورة الدولار التجريبي!';
   else if (stars === 2) title = '⚡ أداء ممتاز!';
   else if (stars === 1) title = '👍 بداية جيدة';
   $('resultTitle').textContent = title;
@@ -1009,7 +1058,7 @@ function endRound() {
   else if (stars === 2) msg = 'اقتربت من الثلاث نجوم — جرّب الكومبو والمغناطيس أكثر.';
   else if (stars === 1) msg = 'استخدم المغناطيس عند ازدحام العملات، واقفز فوق الشموع الحمراء.';
   else msg = 'لا بأس — راقب الشموع الحمراء واجمع العملات القريبة أولاً.';
-  if (S.gameToday >= DAILY_CAP - 0.0001) msg += ' وصلت حد أرباح اللعب اليومي 0.50 SOL — عد غداً.';
+  if (S.gameToday >= DAILY_CAP - 0.0001) msg += ' وصلت الحد اليومي التجريبي $0.50 — عد غداً.';
   $('resultMsg').textContent = msg;
   render();
   showResult();
@@ -1484,6 +1533,69 @@ $('resClaimBtn').onclick = () => { claimDaily(false); };
 $('jumpBtn').onclick = doJump;
 $('magnetBtn').onclick = doMagnet;
 $('muteBtn').onclick = toggleMute;
+
+/* ===== demo wallet / payout sheets ===== */
+let sheetReturnId = null;
+
+function openSheet(id) {
+  const visibleSheet = document.querySelector('#overlay .sheet:not([hidden])');
+  sheetReturnId = visibleSheet ? visibleSheet.id : null;
+  if (sheetReturnId === id) sheetReturnId = null;
+  document.querySelectorAll('#overlay .sheet').forEach(sheet => { sheet.hidden = sheet.id !== id; });
+  $('overlay').classList.add('show');
+}
+function closeSheetToMenu() {
+  const returnId = sheetReturnId;
+  sheetReturnId = null;
+  if (returnId && ['startSheet', 'resultSheet'].includes(returnId)) {
+    document.querySelectorAll('#overlay .sheet').forEach(sheet => { sheet.hidden = sheet.id !== returnId; });
+    $('overlay').classList.add('show');
+    return;
+  }
+  showMenu();
+}
+
+$('walletBtn').onclick = () => openSheet('walletSheet');
+$('withdrawBtn').onclick = () => openSheet('withdrawSheet');
+$('ownerBtn').onclick = () => openSheet('ownerSheet');
+document.querySelectorAll('.walletClose,.ownerClose,.withdrawClose').forEach(btn => btn.onclick = closeSheetToMenu);
+$('walletCloseBtn').onclick = closeSheetToMenu;
+
+for (const id of ['providerWallet', 'binancePay']) {
+  $(id).onclick = () => toast('ربط المحفظة الحقيقي غير متاح — يحتاج مصادقة وخادماً ممولاً', 2400);
+}
+
+$('ownerSave').onclick = () => {
+  const inputs = [$('ownerReward'), $('ownerDuration'), $('ownerDailyCap')];
+  const invalid = inputs.find(input => !input.checkValidity());
+  if (invalid) {
+    invalid.focus();
+    toast('راجع القيم — يجب أن تكون ضمن الحدود المحددة', 2600);
+    return;
+  }
+
+  const reward = clamp(Number($('ownerReward').value), 0.5, 100);
+  const duration = clamp(Number($('ownerDuration').value), 30, 300);
+  const dailyCap = clamp(Number($('ownerDailyCap').value), 0.5, 100);
+  const difficulty = $('ownerDifficulty').value;
+  try {
+    localStorage.setItem('sol3d_owner_demo_v1', JSON.stringify({ reward, duration, dailyCap, difficulty }));
+  } catch (err) {
+    toast('تعذر حفظ إعدادات التجربة في هذا المتصفح', 2600);
+    return;
+  }
+  toast('تم حفظ إعدادات التجربة في المتصفح فقط — لا تؤثر بالسحب', 2600);
+};
+
+try {
+  const owner = JSON.parse(localStorage.getItem('sol3d_owner_demo_v1') || 'null');
+  if (owner) {
+    $('ownerReward').value = clamp(Number(owner.reward) || 0.5, 0.5, 100);
+    $('ownerDuration').value = clamp(Number(owner.duration) || 60, 30, 300);
+    $('ownerDailyCap').value = clamp(Number(owner.dailyCap) || 0.5, 0.5, 100);
+    if (['easy', 'normal', 'hard'].includes(owner.difficulty)) $('ownerDifficulty').value = owner.difficulty;
+  }
+} catch (err) {}
 
 /* prevent page scroll / pinch on the game surface */
 ['gesturestart', 'gesturechange'].forEach((ev) => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
