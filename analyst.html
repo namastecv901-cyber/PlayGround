@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🧠 نظام محلل العملات الرقمية — Crypto Analyst Desk</title>
+<meta name="theme-color" content="#070a12">
+<meta name="description" content="نظام تحليل عملات رقمية تفاعلي: سوق مباشر محاكى، مؤشرات فنية، توقع الاتجاه، محفظة ومهام — لعبة محلل كريبتو.">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="analyst.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">
+    <div class="brand-ic">◈</div>
+    <div class="brand-tx">
+      <b>محلل <span>الكريبتو</span></b>
+      <small>Crypto Analyst Desk · محاكاة حيّة</small>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="أقسام النظام">
+    <button class="navbtn active" data-tab="market">📊 السوق</button>
+    <button class="navbtn" data-tab="analyzer">🔬 المختبر</button>
+    <button class="navbtn" data-tab="portfolio">💼 المحفظة</button>
+    <button class="navbtn" data-tab="missions">🎯 المهام</button>
+  </nav>
+  <div class="hud">
+    <div class="hud-chip"><small>صافي القيمة</small><b id="hEquity">$10,000</b></div>
+    <div class="hud-lvl">
+      <span class="lvl-badge" id="hLevel">1</span>
+      <div class="xp">
+        <div class="xpbar"><i id="xpFill"></i></div>
+        <small id="hXp">0 / 100 XP</small>
+      </div>
+    </div>
+    <button class="icon-btn" id="helpBtn" title="كيف تلعب؟" aria-label="مساعدة">؟</button>
+    <button class="icon-btn" id="muteBtn" title="تشغيل / إيقاف الصوت" aria-label="الصوت">🔊</button>
+  </div>
+</header>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main class="wrap">
+
+  <!-- ================= السوق ================= -->
+  <section class="tab active" id="tab-market">
+    <div class="market-wrap">
+      <div class="coin-rail" id="coinRail"></div>
+
+      <div class="main-col">
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div class="asset" id="assetHead"></div>
+            <div class="price-box">
+              <b id="bigPrice">$0</b>
+              <span id="bigChange" class="chg">0%</span>
+            </div>
+            <div class="cd"><span class="live-dot"></span> شمعة جديدة <b id="secLeft">4</b>ث</div>
+          </div>
+          <div class="chart-tools">
+            <button class="tool on" data-tool="ema">EMA 20/50</button>
+            <button class="tool" data-tool="bb">بولينجر</button>
+            <button class="tool on" data-tool="vol">الحجم</button>
+            <span class="spacer"></span>
+            <span class="chart-hint">مرّر على الشارت لقراءة الشمعة</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="mainChart"></canvas>
+            <div class="chart-tip" id="chartTip"></div>
+          </div>
+        </div>
+
+        <div class="card insta-card">
+          <div class="card-head"><b>🧾 قراءة سريعة</b><span class="badge sig-mid" id="miniBadge">محايد</span></div>
+          <div class="mini-grid">
+            <div class="mini-score">
+              <canvas id="miniGauge" width="160" height="92"></canvas>
+              <div class="mini-score-tx"><b id="miniScore">0</b><small>درجة الميل</small></div>
+            </div>
+            <div class="mini-rows" id="miniRows"></div>
+          </div>
+          <button class="btn primary full" data-goto="analyzer">🔬 افتح مختبر التحليل الكامل</button>
+        </div>
+      </div>
+
+      <aside class="side-col">
+        <div class="card trade-card">
+          <div class="card-head"><b>💼 صفقة سريعة</b><span class="tag" id="posTag">بدون مركز</span></div>
+          <label class="field-lbl" for="buyAmt">المبلغ بالدولار</label>
+          <div class="amount-row">
+            <input id="buyAmt" type="number" inputmode="decimal" value="500" min="50" step="50" aria-label="مبلغ الشراء">
+            <span>USD</span>
+          </div>
+          <div class="chips">
+            <button data-pct="10">10%</button>
+            <button data-pct="25">25%</button>
+            <button data-pct="50">50%</button>
+            <button data-pct="100">الكل</button>
+          </div>
+          <label class="switch-row"><input type="checkbox" id="stopOn"><span>وقف خسارة تلقائي</span></label>
+          <div id="stopRow" class="stop-row hidden">
+            <input id="stopPrice" type="number" inputmode="decimal" placeholder="سعر الوقف" aria-label="سعر وقف الخسارة">
+            <button id="stopAuto" class="mini-btn" title="حساب الوقف من ATR">ATR</button>
+          </div>
+          <button class="btn buy full" id="buyBtn">شراء <span id="buySym">BTC</span></button>
+          <div id="posInfo" class="pos-info"></div>
+          <button class="btn sell full hidden" id="sellBtn">بيع المركز بالكامل</button>
+          <p class="fine">رسوم 0.1% · نقد فقط · بدون رافعة مالية</p>
+        </div>
+
+        <div class="card tip-card">
+          <div class="card-head"><b>💡 قاعدة المحلل</b></div>
+          <p class="tip-text" id="tipText">لا تتداول ضد الترند. انتظر تأكيد EMA + MACD قبل أي دخول، وحدد الوقف قبل الهدف.</p>
+          <div class="tip-foot"><span>نصيحة اليوم</span><button class="mini-btn" id="newTip">نصيحة أخرى ↻</button></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="card radar-card">
+      <div class="card-head"><b>📡 رادار الفرص</b><span class="tag">مرتّبة حسب قوة الإشارة الآن</span></div>
+      <div class="radar-grid" id="radarGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= المختبر ================= -->
+  <section class="tab" id="tab-analyzer">
+    <div class="an-chips" id="anChips"></div>
+    <div class="an-layout">
+      <div class="card an-main">
+        <div class="an-headline">
+          <div class="an-coin" id="anCoin"></div>
+          <div class="an-verdict">
+            <span class="badge sig-mid" id="anBadge">محايد</span>
+            <small id="anSummary">جارٍ قراءة السوق…</small>
+          </div>
+        </div>
+        <div class="an-grid2">
+          <div class="gauge-box">
+            <canvas id="scoreGauge" width="280" height="158"></canvas>
+            <div class="gauge-label"><b id="anScore">0</b><span>درجة الميل — من 100</span></div>
+          </div>
+          <div class="levels-box" id="anLevels"></div>
+        </div>
+        <div class="section-lbl">شبكة السيناريوهات — 5 شموع قادمة</div>
+        <div class="proj-wrap"><canvas id="projection"></canvas></div>
+        <div class="scenarios" id="anScenarios"></div>
+        <div class="narrative" id="anNarrative"></div>
+      </div>
+
+      <div class="card pred-card">
+        <div class="card-head"><b>🎯 تحدّي التوقع</b><span class="tag" id="predStreak">سلسلة 0 🔥</span></div>
+        <div id="predActive"></div>
+        <div id="predForm">
+          <p class="fine">توقّع اتجاه الإغلاق بعد 3 شموع. التوقعات الصحيحة تمنح XP ومكافأة بحثية.</p>
+          <div class="dir-btns">
+            <button class="dir up active" data-dir="up">📈 صعود</button>
+            <button class="dir down" data-dir="down">📉 هبوط</button>
+          </div>
+          <label class="field-lbl" for="confSlider">درجة الثقة — <b id="confLbl">متوسطة</b></label>
+          <input type="range" id="confSlider" min="1" max="5" value="3" step="1">
+          <div class="conf-marks"><span>منخفضة</span><span>متوسطة</span><span>قصوى</span></div>
+          <div class="reward-preview" id="rewardPreview"></div>
+          <button class="btn primary full" id="predBtn">🔒 تثبيت التوقع</button>
+        </div>
+        <div class="pred-log">
+          <div class="section-lbl">آخر التوقعات</div>
+          <div id="predLog"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ind-grid" id="indGrid"></div>
+  </section>
+
+  <!-- ================= المحفظة ================= -->
+  <section class="tab" id="tab-portfolio">
+    <div class="stats4" id="pfStats"></div>
+    <div class="pf-layout">
+      <div class="card">
+        <div class="card-head"><b>📈 منحنى المحفظة</b><span class="tag">منذ الافتتاح</span></div>
+        <div class="eq-wrap"><canvas id="equityChart"></canvas></div>
+        <div class="section-lbl">توزيع الأصول</div>
+        <div class="alloc" id="allocList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><b>📌 المراكز المفتوحة</b><span class="tag" id="posCount">0</span></div>
+        <div id="posList"></div>
+        <div class="danger-row"><button class="btn ghost danger" id="resetBtn">↺ تصفير الحساب</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><b>🧾 سجل الصفقات المغلقة</b><span class="tag" id="histCount">0</span></div>
+      <div class="table-wrap"><table id="histTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ================= المهام ================= -->
+  <section class="tab" id="tab-missions">
+    <div class="level-banner card">
+      <div class="lvl-orb" id="lvlOrb">1</div>
+      <div class="lvl-info">
+        <b id="lvlRank">متدرب غرفة التحليل</b>
+        <div class="xp big"><div class="xpbar"><i id="xpFill2"></i></div><small id="xpTxt2">0 / 100 XP</small></div>
+        <small id="lvlHint">أكمل المهام لترتفع في رتب مكتب التحليل.</small>
+      </div>
+      <div class="lvl-stats">
+        <div><b id="msAcc">—</b><small>دقة التوقع</small></div>
+        <div><b id="msBest">0</b><small>أفضل سلسلة</small></div>
+      </div>
+    </div>
+    <div class="ms-layout">
+      <div class="card">
+        <div class="card-head"><b>🎯 مهام المحلل</b><span class="tag" id="msDone">0 / 9</span></div>
+        <div id="missionList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><b>🏅 الأوسمة</b><span class="tag" id="achCount">0</span></div>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">محاكاة تعليمية — الأسعار والنتائج افتراضية ولا تمثل نصيحة استثمارية.</footer>
+</main>
+
+<nav class="bottomnav" id="bottomNav" aria-label="التنقل">
+  <button class="navbtn active" data-tab="market"><span>📊</span><small>السوق</small></button>
+  <button class="navbtn" data-tab="analyzer"><span>🔬</span><small>المختبر</small></button>
+  <button class="navbtn" data-tab="portfolio"><span>💼</span><small>المحفظة</small></button>
+  <button class="navbtn" data-tab="missions"><span>🎯</span><small>المهام</small></button>
+</nav>
+
+<div id="toasts" aria-live="polite"></div>
+
+<div class="overlay" id="modal">
+  <div class="modal-card"><div id="modalBody"></div></div>
+</div>
+
+<div class="overlay open" id="intro">
+  <div class="intro-card">
+    <div class="intro-logo">◈</div>
+    <h1>نظام <span>محلل العملات</span></h1>
+    <p>مكتب تحليل ومحاكاة تداول. السوق يتحرك مباشرة والشارت يتشكل أمامك — مهمتك أن تقرأه قبل الجميع.</p>
+    <div class="intro-steps">
+      <div><b>1</b><span>راقب الشارت والمؤشرات في تبويب السوق</span></div>
+      <div><b>2</b><span>ثبّت توقعك للاتجاه في المختبر واجمع XP</span></div>
+      <div><b>3</b><span>تداول بذكاء، أكمل المهام، واصعد في الرتب</span></div>
+    </div>
+    <div class="intro-tags"><span>📈 6 عملات</span><span>🧠 7 مؤشرات</span><span>🏆 مهام وأوسمة</span></div>
+    <button class="btn primary full" id="introBtn">ابدأ جلسة التحليل 🚀</button>
+    <small class="fine">محاكاة تعليمية · ليست نصيحة استثمارية · رأس مال افتراضي</small>
+  </div>
+</div>
+
+<script src="analyst.js"></script>
+</body>
+</html>
